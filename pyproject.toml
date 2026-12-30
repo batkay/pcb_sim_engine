@@ -1,0 +1,20 @@
+[project]
+name = "pcb-simulator-engine"
+version = "0.1.0"
+description = "PCB simulator engine: board import, mesh, openEMS, S/Z/TDR, PDN."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "shapely>=2.0",
+    "scikit-rf>=1.0",
+    "scipy>=1.11",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: runs openEMS (skipped unless a solver Python is configured)",
+]
+
+[tool.setuptools.packages.find]
+include = ["pcb_simulator*"]
